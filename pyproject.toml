@@ -1,0 +1,89 @@
+[build-system]
+requires = ["setuptools>=64.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pdfcraft"
+version = "1.0.0"
+description = "A lightweight local PDF toolbox for merging, splitting, compressing, watermarking, encrypting, and more."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.8"
+authors = [
+    {name = "PDFCraft Contributors", email = "pdfcraft@example.com"},
+]
+keywords = ["pdf", "merge", "split", "compress", "watermark", "encrypt", "pdf-processing"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Environment :: X11 Applications :: Tk",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business",
+    "Topic :: Utilities",
+    "Typing :: Typed",
+]
+
+dependencies = [
+    "PyMuPDF>=1.23.0",
+    "click>=8.0",
+    "rich>=13.0",
+    "prompt_toolkit>=3.0",
+]
+
+[project.optional-dependencies]
+gui = ["tkinter"]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "flake8>=6.0",
+    "mypy>=1.0",
+    "build>=1.0",
+    "twine>=4.0",
+]
+
+[project.scripts]
+pdfcraft = "pdfcraft.cli.main:cli"
+
+[project.urls]
+Homepage = "https://github.com/pdfcraft/pdfcraft"
+Documentation = "https://github.com/pdfcraft/pdfcraft#readme"
+Repository = "https://github.com/pdfcraft/pdfcraft"
+Issues = "https://github.com/pdfcraft/pdfcraft/issues"
+
+[tool.setuptools]
+packages = ["pdfcraft", "pdfcraft.cli", "pdfcraft.core", "pdfcraft.utils", "pdfcraft.gui"]
+
+[tool.setuptools.package-data]
+pdfcraft = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.coverage.run]
+source = ["pdfcraft"]
+branch = true
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+    "pass",
+]

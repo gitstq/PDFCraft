@@ -1,0 +1,4 @@
+PyMuPDF>=1.23.0
+click>=8.0
+rich>=13.0
+prompt_toolkit>=3.0
